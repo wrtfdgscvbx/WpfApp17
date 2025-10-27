@@ -1,0 +1,53 @@
+﻿<Window x:Class="WpfApp17.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp17"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+
+
+                <GroupBox Header="1. Запуск внешнего процесса (notepad.exe)" Margin="0,5">
+                    <StackPanel Margin="10">
+                        <Button Name="StartNotepadBtn" Click="StartNotepadBtn_Click" Width="200" Height="30">Запустить Notepad</Button>
+                        <TextBlock Name="NotepadStatus" Margin="0,8,0,0">Статус: Готов</TextBlock>
+                    </StackPanel>
+                </GroupBox>
+
+
+                <GroupBox Header="2. Загрузка файла в фоне" Margin="0,5">
+                    <StackPanel Margin="10">
+                        <ProgressBar Name="ProgressBar" Height="20" Minimum="0" Maximum="100"/>
+                        <Label Name="ProgressLabel" Content="Готово" Margin="0,5,0,0"/>
+                        <WrapPanel>
+                            <Button Name="LoadFileBtn" Click="LoadFileBtn_Click" Width="120">Загрузить</Button>
+                            <Button Name="StopFileBtn" Click="StopFileBtn_Click" Width="120" Margin="10,0,0,0" IsEnabled="False">Остановить</Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+
+
+                <GroupBox Header="3. lock — общий счётчик" Margin="0,5">
+                    <StackPanel Margin="10">
+                        <Button Name="StartCounterBtn" Click="StartCounterBtn_Click" Width="180">Запустить два потока</Button>
+                        <Label Name="CounterLabel" Content="Счётчик: 0" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+
+                <GroupBox Header="4. SemaphoreSlim — ограничение до 3 потоков" Margin="0,5">
+                    <StackPanel Margin="10">
+                        <Button Name="StartSemaphoreBtn" Click="StartSemaphoreBtn_Click" Width="180">Запустить обработку</Button>
+                        <TextBox Name="SemaphoreLog" Height="150" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    </StackPanel>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
